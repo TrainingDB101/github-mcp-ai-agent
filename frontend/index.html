@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>GitHub MCP AI Analyst</title>
+
+    <link
+        rel="stylesheet"
+        href="/style.css"
+    >
+
+</head>
+
+<body>
+
+<div class="app">
+
+    <header class="topbar">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                GH
+            </div>
+
+            <div>
+
+                <h1>
+                    GitHub MCP AI Analyst
+                </h1>
+
+                <p>
+                    Gemini · LangGraph · MCP · GitHub
+                </p>
+
+            </div>
+
+        </div>
+
+        <div
+            id="backendStatus"
+            class="backend-status checking"
+        >
+            ● Checking backend
+        </div>
+
+    </header>
+
+
+    <div class="workspace">
+
+
+        <!-- LEFT PANEL -->
+
+        <aside class="sidebar">
+
+            <div class="section-title">
+                REPOSITORY
+            </div>
+
+            <input
+                id="owner"
+                class="repo-input"
+                value="TrainingDB101"
+                placeholder="Repository owner"
+            >
+
+            <input
+                id="repo"
+                class="repo-input"
+                value="shopsphere-databricks-training"
+                placeholder="Repository name"
+            >
+
+
+            <div class="section-header">
+
+                <span>
+                    QUICK QUESTIONS
+                </span>
+
+                <button
+                    id="clearChat"
+                    class="small-button"
+                >
+                    Clear
+                </button>
+
+            </div>
+
+
+            <button
+                class="quick-question"
+                data-question="Give me a quick repository overview."
+            >
+                Give me a quick repository overview.
+            </button>
+
+
+            <button
+                class="quick-question"
+                data-question="What is the main purpose of this repository?"
+            >
+                What is the main purpose of this repository?
+            </button>
+
+
+            <button
+                class="quick-question"
+                data-question="What technologies or languages does this repository use?"
+            >
+                What technologies or languages does this repository use?
+            </button>
+
+
+            <button
+                class="quick-question"
+                data-question="What are the most important parts of this repository?"
+            >
+                What are the most important parts?
+            </button>
+
+        </aside>
+
+
+        <!-- CENTER -->
+
+        <main class="conversation-panel">
+
+            <div class="conversation-header">
+
+                <div>
+
+                    <h2>
+                        Conversation
+                    </h2>
+
+                    <p>
+                        Ask follow-up questions about your GitHub repository
+                    </p>
+
+                </div>
+
+                <div
+                    id="conversationStatus"
+                    class="ready-badge"
+                >
+                    Ready
+                </div>
+
+            </div>
+
+
+            <div
+                id="messages"
+                class="messages"
+            >
+
+                <div class="empty-state">
+
+                    <div class="empty-icon">
+                        ✦
+                    </div>
+
+                    <h2>
+                        Ask your GitHub repository
+                    </h2>
+
+                    <p>
+                        Ask questions about branches, pull requests,
+                        commits, contributors and repository activity.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="composer">
+
+                <textarea
+                    id="query"
+                    rows="1"
+                    placeholder="Ask a question about the repository..."
+                ></textarea>
+
+                <button
+                    id="askButton"
+                >
+                    Ask
+                </button>
+
+            </div>
+
+        </main>
+
+
+        <!-- RIGHT PANEL -->
+
+        <aside class="execution-panel">
+
+            <div class="execution-header">
+
+                <div>
+
+                    <h2>
+                        MCP Visual Execution
+                    </h2>
+
+                    <p>
+                        Live agent execution path
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div
+                id="executionSteps"
+                class="execution-steps"
+            >
+
+                <div
+                    class="execution-node waiting"
+                    data-node="User Question"
+                >
+
+                    <div class="node-icon">
+                        👤
+                    </div>
+
+                    <div>
+                        <strong>
+                            User Question
+                        </strong>
+
+                        <span>
+                            Waiting
+                        </span>
+                    </div>
+
+                </div>
+
+
+                <div class="arrow">
+                    ↓
+                </div>
+
+
+                <div
+                    class="execution-node waiting"
+                    data-node="Gemini"
+                >
+
+                    <div class="node-icon">
+                        ✦
+                    </div>
+
+                    <div>
+                        <strong>
+                            Gemini
+                        </strong>
+
+                        <span>
+                            Waiting
+                        </span>
+                    </div>
+
+                </div>
+
+
+                <div class="arrow">
+                    ↓
+                </div>
+
+
+                <div
+                    class="execution-node waiting"
+                    data-node="LangGraph"
+                >
+
+                    <div class="node-icon">
+                        ◎
+                    </div>
+
+                    <div>
+                        <strong>
+                            LangGraph
+                        </strong>
+
+                        <span>
+                            Waiting
+                        </span>
+                    </div>
+
+                </div>
+
+
+                <div class="arrow">
+                    ↓
+                </div>
+
+
+                <div
+                    class="execution-node waiting"
+                    data-node="MCP Client"
+                >
+
+                    <div class="node-icon">
+                        ↔
+                    </div>
+
+                    <div>
+                        <strong>
+                            MCP Client
+                        </strong>
+
+                        <span>
+                            Waiting
+                        </span>
+                    </div>
+
+                </div>
+
+
+                <div class="arrow">
+                    ↓
+                </div>
+
+
+                <div
+                    class="execution-node waiting"
+                    data-node="MCP Server"
+                >
+
+                    <div class="node-icon">
+                        ⚙
+                    </div>
+
+                    <div>
+                        <strong>
+                            MCP Server
+                        </strong>
+
+                        <span>
+                            Waiting
+                        </span>
+                    </div>
+
+                </div>
+
+
+                <div class="arrow">
+                    ↓
+                </div>
+
+
+                <div
+                    class="execution-node waiting"
+                    data-node="GitHub API"
+                >
+
+                    <div class="node-icon">
+                        GH
+                    </div>
+
+                    <div>
+                        <strong>
+                            GitHub API
+                        </strong>
+
+                        <span>
+                            Waiting
+                        </span>
+                    </div>
+
+                </div>
+
+
+                <div class="arrow">
+                    ↓
+                </div>
+
+
+                <div
+                    class="execution-node waiting"
+                    data-node="Tool Result"
+                >
+
+                    <div class="node-icon">
+                        ✓
+                    </div>
+
+                    <div>
+                        <strong>
+                            Tool Result
+                        </strong>
+
+                        <span>
+                            Waiting
+                        </span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+    </div>
+
+</div>
+
+
+<script src="/app.js"></script>
+
+</body>
+
+</html>
