@@ -181,12 +181,26 @@ async def github_node(
                 },
             ]
         )
+        
+    error_message = str(exc)
 
-        return {
-            **state,
-            "error": f"GitHub MCP request failed: {exc}",
-            "execution_steps": steps,
-        }
+    if "429" in error_message or "RESOURCE_EXHAUSTED" in error_message:
+        friendly_message = (
+            "Gemini API quota has been exhausted. "
+            "The GitHub repository data was retrieved successfully, "
+            "but Gemini could not generate the final response. "
+            "Please wait for the quota to reset or configure "
+            "a higher Gemini API quota."
+        )
+    else:
+        friendly_message = (
+            f"Gemini generation failed: {error_message}"
+        )
+
+    return {
+        **state,
+        "response": friendly_message,
+    }
 
 
 async def gemini_node(
